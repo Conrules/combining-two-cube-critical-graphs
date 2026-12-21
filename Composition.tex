@@ -1,0 +1,398 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+
+\newcommand{\vx}{\varnothing}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\newcommand{\E}[1]{\lvert E(#1)\rvert}
+\newcommand{\dif}{\mathbin{\triangle}}
+\newcommand{\col}{\operatorname{dir}}
+\tikzset{
+  point/.style={circle,fill=navy,inner sep=1.9pt},
+  accent/.style={circle,fill=teal,inner sep=2.2pt},
+  spot/.style={circle,fill=ember,inner sep=2.2pt},
+  edge/.style={line width=.9pt,draw=navy},
+  focus/.style={line width=1.4pt,draw=teal},
+  aux/.style={line width=1.2pt,draw=ember},
+  nb/.style={font=\small,inner sep=2pt},
+  lab/.style={font=\footnotesize\sffamily\bfseries,text=teal},
+}
+
+\begin{document}
+\paperheading{Combining Two Cube-Critical Graphs}{Combining Two Cube-Critical Graphs}
+
+\paperabstract{A graph is cube-critical if it is not a subgraph of any hypercube but each of its proper subgraphs is. Garey and Graham asked how to combine two cube-critical graphs. Given two such graphs and a specified edge in each, we construct a bipartite cube-critical graph containing the disjoint union of the two edge-deleted graphs as an induced subgraph. For each prescribed lower bound on the distance between the two copies, the order of the resulting graph is linear in the sum of their orders. The construction also applies to any finite number of cube-critical graphs. When each graph has a vertex of degree two on a square, we give a direct construction by identifying two pairs of vertices.}{cubical graph, cube-critical graph, hypercube, graph composition}
+
+\section{Introduction}
+
+\subsection{Preliminaries and background}
+
+All graphs considered in this paper are finite and simple. Let $Q_d$ be the graph on $\{0,1\}^d$ in which two vertices are adjacent if and only if they differ in exactly one coordinate. An \emph{embedding} of a graph $G$ in $Q_d$ is an injective map from $V(G)$ to $V(Q_d)$ taking adjacent vertices to adjacent vertices. The images of two nonadjacent vertices may be adjacent. A graph is \emph{cubical} if it admits an embedding in $Q_d$ for some $d$. A graph is \emph{cube-critical} if it is noncubical and each of its proper subgraphs is cubical.
+
+Garey and Graham~\cite[p.~94, Question~(3)]{GG} asked for transformations preserving cube-criticality and, in particular, for a way of combining two cube-critical graphs. They gave a local transformation in their Theorem~1. Livingston and Stout~\cite[p.~4]{LS} discussed further constructions, including those of Gorbatov and Kazansky.
+
+If a cube-critical graph contains another cube-critical graph as a subgraph, then the two graphs coincide. Thus, to retain both graphs in a larger cube-critical graph, we must delete at least one edge of each. We show that deleting one edge of each suffices, even if the two edges are specified in advance.
+
+\subsection{Main results}
+
+For a graph $G$ and disjoint nonempty sets $X,Y\subseteq V(G)$, the distance between $X$ and $Y$ is the minimum length of an $X,Y$-path in $G$. Denote by $G_1\sqcup G_2$ the disjoint union of $G_1$ and $G_2$.
+
+\begin{theorem}\label{main}
+Let $G_1,G_2$ be cube-critical graphs and let $e_i\in E(G_i)$ for $i=1,2$. Put $N=\V{G_1}+\V{G_2}$. For each even integer $L\geq12$, there exists a bipartite cube-critical graph $H$ containing $(G_1-e_1)\sqcup(G_2-e_2)$ as an induced subgraph. The distance between the two copies in $H$ is at least $2L$, and
+\[
+  \V{H}\ \leq\
+  \begin{cases}
+    2N+12L-1 & \text{if both inputs are bipartite},\\
+    3N+12L+1 & \text{in general}.
+  \end{cases}
+\]
+\end{theorem}
+
+Our construction also gives the following result.
+
+\begin{corollary}\label{cor:many}
+Let $k\geq2$ and let $G_1,\ldots,G_k$ be cube-critical graphs with $e_i\in E(G_i)$ for $1\leq i\leq k$. For each positive integer $r$, there exists a bipartite cube-critical graph containing $\bigsqcup_{i=1}^k(G_i-e_i)$ as an induced subgraph such that the distance between any two of the copies is at least $r$.
+\end{corollary}
+
+The proof of \textbf{Theorem~\ref{main}} uses a minimal noncubical subgraph of an auxiliary graph. Under the following hypotheses, we can obtain a cube-critical graph directly by two identifications. We call a cycle of length four a \emph{square}.
+
+\begin{theorem}\label{local}
+For $i=1,2$, let $G_i$ be a cube-critical graph containing a square $u_i v_i a_i c_i u_i$ with $d_{G_i}(v_i)=2$. Delete $u_iv_i$ from $G_i$ for $i=1,2$, identify $u_1$ with $u_2$, and identify $v_1$ with $v_2$. The resulting graph is cube-critical and has $\V{G_1}+\V{G_2}-2$ vertices and $\E{G_1}+\E{G_2}-2$ edges.
+\end{theorem}
+
+\subsection{The idea of the proof}
+
+Suppose first that the two graphs in \textbf{Theorem~\ref{main}} are bipartite. In each $G_i$, we replace $e_i$ by a shortest odd path for which the resulting graph is cubical. In every embedding, the first and third edges of this path must change different coordinates. However, after deleting any edge of $G_i-e_i$, we can make them change the same coordinate.
+
+We use ladders to prescribe the coordinates changed on the first four edges of a six-cycle. The two edges from one path correspond to the first and third edges of the cycle, and those from the other path correspond to the second and fourth. By adding a path of length two and two further ladders, we force the four coordinates to be distinct. This is impossible, since each coordinate must change an even number of times around the cycle. If one of the two pairs is allowed to have a common coordinate, we can complete the cycle and all the ladders. Thus deleting any edge of either $G_i-e_i$ makes the entire auxiliary graph cubical. Every minimal noncubical subgraph must therefore contain both copies.
+
+In \textbf{Section~\ref{sec:local}}, we prove \textbf{Theorem~\ref{local}} and use it to deal with nonbipartite graphs. In \textbf{Section~\ref{sec:paths}}, we give the two properties of the replacement path and show how to embed the ladders. In \textbf{Section~\ref{sec:composition}}, we prove the two assertions on prescribed edges by using a cycle of length $4k-2$ for $k$ graphs.
+
+\section{Identifying Two Pairs of Vertices}\label{sec:local}
+
+We identify a vertex of $Q_d$ with the set of its nonzero coordinates. For sets $P,Q$, write $P\dif Q$ for their symmetric difference. The Hamming distance between $P$ and $Q$ is $|P\dif Q|$. Translating all the labels in an embedding by taking their symmetric differences with a fixed set preserves the embedding. For a coordinate $i$, write $P+i=P\dif\{i\}$. If two adjacent vertices have labels $P$ and $P+i$, we call $i$ the \emph{direction} of their edge. Incident edges have distinct directions by injectivity. On a closed walk each coordinate changes an even number of times. In particular, opposite edges of a square have the same direction.
+
+Every cube-critical graph is connected and has no bridge. Indeed, disjoint cubical graphs can be embedded using an additional coordinate for each component, equal to one precisely on that component. If a cube-critical graph has a bridge, embed the two components obtained by deleting it on disjoint coordinate sets, translating the two ends of the bridge to $\vx$. Adding one new coordinate to all labels in one component separates the images and restores the bridge. This is a contradiction. In particular, every cube-critical graph has minimum degree at least two.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \X/\j in {0/1,3.1/2}{
+\begin{scope}[shift={(\X,0)}]
+\draw[edge] (0,0)--(1.6,0)--(1.6,1.05)--(0,1.05);
+\draw[aux,dashed] (0,0)--(0,1.05);
+\node[point,label={[nb]below:$u_{\j}$}] at (0,0) {};
+\node[point,label={[nb]below:$c_{\j}$}] at (1.6,0) {};
+\node[point,label={[nb]above:$a_{\j}$}] at (1.6,1.05) {};
+\node[spot,label={[nb]above:$v_{\j}$}] at (0,1.05) {};
+\end{scope}}
+\node[text=muted] at (2.35,.52) {$+$};
+\draw[-{Stealth[length=2.8mm]},draw=teal,thick] (5.35,.52)--(6.45,.52);
+\begin{scope}[shift={(9,.05)}]
+\draw[edge] (-1.8,.9)--(-1.25,0)--(0,0)--(1.25,0)--(1.8,.9);
+\draw[focus] (-1.8,.9)--(0,1.25)--(1.8,.9);
+\foreach \x/\j in {-1/1,1/2}{
+\node[point,label={[nb]below:$c_{\j}$}] at (1.25*\x,0) {};
+\node[point,label={[nb]above:$a_{\j}$}] at (1.8*\x,.9) {};}
+\node[accent,label={[nb]below:$u$}] at (0,0) {};
+\node[accent,label={[nb]above:$v$}] at (0,1.25) {};
+\end{scope}
+\end{tikzpicture}
+\caption{The two identifications in \textbf{Theorem~\ref{local}}. The dashed edges are deleted.}
+\label{fig:local}
+\end{figure}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{local}}]
+Denote the identified vertices by $u$ and $v$, respectively, and the resulting graph by $H$. Equivalently, we identify $u_1$ and $u_2$ in $G_1-v_1$ and $G_2-v_2$, and add a vertex $v$ adjacent to $a_1$ and $a_2$. See Figure~\ref{fig:local}. The two copies of $G_i-v_i$ meet only at $u$.
+
+Suppose that $H$ has an embedding with $u$ labelled $\vx$. For $i=1,2$, the label $P_i$ of $a_i$ has size two by the path $uc_ia_i$. Both singleton subsets of $P_i$ must occur as labels in the copy of $G_i-v_i$. Otherwise we could use an unoccupied singleton to label $v_i$ and obtain an embedding of $G_i$, since the only neighbors of $v_i$ are $u_i$ and $a_i$. On the other hand, the path $a_1va_2$ gives $|P_1\dif P_2|=2$. Hence $|P_1\cap P_2|=1$. The singleton $P_1\cap P_2$ occurs on both sides, but the only vertex common to them is labelled $\vx$, a contradiction.
+
+Let $f\in E(G_1-v_1)$. Embed $G_1-f$ with $u_1$ labelled $\vx$. Since the path $u_1v_1a_1$ is present, the labels of $v_1$ and $a_1$ are $\{i\}$ and $\{i,j\}$ for distinct coordinates $i,j$. Remove $v_1$ from this embedding. Embed $G_2-v_2$ with $u_2$ labelled $\vx$. By the path $u_2c_2a_2$, we may rename the coordinates so that $a_2$ has label $\{i,k\}$ and the two embeddings share only coordinate $i$. The only possible common nonempty label is $\{i\}$, which was freed by removing $v_1$. Now give $v$ the label $\{i,j,k\}$. It is adjacent to both prescribed labels and occurs on neither side, since the first side does not use $k$ and the second does not use $j$. This gives an embedding of $H-f$. The case $f\in E(G_2-v_2)$ follows by symmetry.
+
+If $f$ is incident with $v$, use disjoint coordinate sets for the two embeddings at $u$ and attach $v$ to its remaining neighbor in a new direction. Thus $H-f$ is cubical for every edge $f$. Since $H$ has no isolated vertices, every proper subgraph misses at least one edge, proving cube-criticality. The order and size follow from the two deletions and the two identifications.
+\end{proof}
+
+A nonbipartite cube-critical graph is an odd cycle, since any odd cycle is already noncubical. Deleting an edge of $C_{2h+1}$ leaves a path on $2h+1$ vertices. We shall use the following bipartite graphs to retain these paths.
+
+\begin{lemma}\label{paths}
+For each positive integer $h$, there exists a bipartite cube-critical graph $B_h$ of order $3h+2$ with an induced path on $2h+1$ vertices and an edge $f_h$ outside the path. The same path is induced in $B_h-f_h$.
+\end{lemma}
+\begin{proof}
+Let $B_1=K_{2,3}$. It is noncubical, since two distinct cube vertices have at most two common neighbors. Indeed, if they have a common neighbor, they differ in two coordinates, and either coordinate can be changed first on a path of length two between them. Deleting any edge of $K_{2,3}$ leaves a square with a pendant vertex, which is cubical. Hence $B_1$ is cube-critical.
+
+Denote the two vertices of degree three in $B_1$ by $p_0,p_1$ and their three common neighbors by $q_1,r_1,s$. We construct $B_h$ with an induced path $p_0q_1p_1\cdots q_hp_h$, a vertex $r_h$ of degree two adjacent to $p_{h-1},p_h$, and the edge $f_h=p_0s$. Suppose that $B_h$ has been constructed. Apply \textbf{Theorem~\ref{local}} to the square $p_hr_hp_{h-1}q_hp_h$ and a square of a new copy of $K_{2,3}$. In the second square, take $u_2,a_2$ to be the two vertices of degree three, and $v_2$ to be one of their common neighbors. Name their other two common neighbors $q_{h+1},r_{h+1}$, and set $p_{h+1}=a_2$.
+
+The old path extends through $q_{h+1}$ to $p_{h+1}$. The vertex obtained by identifying $r_h$ with $v_2$ lies off the path and has neighbors $p_{h-1},p_{h+1}$. Thus the path is induced, $p_0s$ is unchanged and $r_{h+1}$ has the required neighbors. Each edge joins a vertex $p_i$ to a vertex outside $\{p_0,\ldots,p_{h+1}\}$, so the new graph is bipartite. By \textbf{Theorem~\ref{local}} it is cube-critical and its order increases by three. This proves the lemma.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.16cm,y=.95cm]
+\foreach \j in {0,1,2,3}{
+\node[accent,label={[nb]below:$p_{\j}$}] (p\j) at (2.8*\j,0) {};}
+\foreach \h/\j in {0/1,1/2,2/3}{
+\node[accent,label={[nb]below:$q_{\j}$}] (q\j) at (2.8*\h+1.4,0) {};
+\draw[focus] (p\h)--(q\j)--(p\j);}
+\node[point,label={[nb]above:$s$}] (s) at (1.4,.78) {};
+\node[point,label={[nb]above:$r_3$}] (r) at (7,.78) {};
+\draw[aux] (p0)--(s);\draw[edge] (s)--(p1) (p2)--(r)--(p3);
+\node[point,label={[nb]above:$v_1$}] (m1) at (2.8,2.53) {};
+\node[point,label={[nb]above:$v_2$}] (m2) at (5.6,2.53) {};
+\draw[edge] (p0) to[bend left=14] (m1) to[bend left=9] (p2);
+\draw[edge] (p1) to[bend left=9] (m2) to[bend left=14] (p3);
+\end{tikzpicture}
+\caption{The graph $B_3$. The horizontal path is induced and the edge $p_0s$ is chosen as $f_3$.}
+\label{fig:path}
+\end{figure}
+
+\section{Embedding Paths and Ladders}\label{sec:paths}
+
+The following observation will be used both to replace an edge and to join two ordered edges.
+
+\begin{lemma}\label{lem:path}
+Let $P,Q$ be distinct cube vertices at Hamming distance $h$. Let $\ell\geq h+2$ and $\ell\equiv h\pmod2$. By adding $\frac{\ell-h}{2}$ new coordinates, we can find a path of length $\ell$ from $P$ to $Q$ such that every internal vertex has a nonzero new coordinate. Every old coordinate on which $P$ and $Q$ agree is constant along the path.
+\end{lemma}
+\begin{proof}
+Starting at $P$, add the new coordinates one at a time, change each coordinate of $P\dif Q$ once, and then remove the new coordinates in reverse order. This gives a walk of length $\ell$ ending at $Q$. Its first and last portions have distinct restrictions $P$ and $Q$ to the old coordinates. Its middle portion is a shortest path with all new coordinates present, so it meets each of the other portions only at their common end. Hence the walk is a path, and the two assertions follow from the construction.
+\end{proof}
+
+Let $G$ be a bipartite cube-critical graph and let $e=xy\in E(G)$. For each positive odd integer $t$, let $D_t$ be obtained from $G$ by replacing $e$ by a path of length $t$ with new internal vertices.
+
+\begin{lemma}\label{detour}
+The least odd integer $t$ for which $D_t$ is cubical satisfies $3\leq t\leq\V{G}+1$. Write $D=D_t$ and let $z_0z_1\cdots z_t$ be the replacement path, where $z_0=x$ and $z_t=y$. Put $A=(z_0,z_1)$ and $B=(z_2,z_3)$. Then the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt,topsep=3pt]
+\item In every embedding of $D$, the directions of $A$ and $B$ are distinct.
+\item For each $f\in E(G-e)$, there is an embedding of $D-f$ in which $A$ and $B$ have the same direction. In that direction the bits at $z_0$ and $z_2$ are opposite.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $G$ is cube-critical and has no bridge, $G-e$ is cubical and connected. In an embedding of $G-e$, the Hamming distance $h$ between the labels of $x$ and $y$ is odd and at most $\V{G}-1$. Indeed, a shortest $x,y$-path in $G-e$ has odd length by bipartiteness, and each edge changes the parity of the label size. By \textbf{Lemma~\ref{lem:path}}, we can add a path of length $h+2$ between the two labels with all internal labels outside the original cube. Since $D_1=G$ is noncubical, the least $t$ exists and satisfies the asserted bounds.
+
+If $A$ and $B$ have the same direction, then the first and third changes along $z_0z_1z_2z_3$ cancel. Hence the labels of $z_0$ and $z_3$ are adjacent in the cube. Omitting $z_1,z_2$ gives an embedding of $D_{t-2}$, a contradiction.
+
+Now let $f\in E(G-e)$ and embed $G-f$. The labels of $x$ and $y$ differ in one coordinate. If $t=3$, keep the edge $xy$ for the moment. If $t>3$, apply \textbf{Lemma~\ref{lem:path}} to obtain a path of length $t-2$ between these labels, with all internal labels new. In either case replace the first change, say in coordinate $r$, by three successive changes in coordinates $p,r,p$, where $p$ is new. The two added labels are distinct and are the only labels containing $p$. We obtain an embedding of $D-f$ as required. The first change in $p$ and the unchanged $p$-bit on the second edge show that $z_0$ and $z_2$ have opposite $p$-bits.
+\end{proof}
+
+For ordered edges $(u,v)$ and $(u',v')$, a \emph{ladder of length $\ell$} has columns $U_jV_j$ for $0\leq j\leq\ell$, with $(U_0,V_0)=(u,v)$ and $(U_\ell,V_\ell)=(u',v')$. For $1\leq j\leq\ell$ we add the two edges $U_{j-1}U_j$ and $V_{j-1}V_j$. All internal columns are new. Each cell is a square, so in every embedding all columns have a common direction $p$. No edge in either row changes $p$, since it is incident with a column edge. Thus the bits at $u$ and $u'$ agree in coordinate $p$.
+
+\begin{lemma}\label{lem:ladder}
+Suppose that a graph has an embedding and we wish to add ladders with pairwise disjoint interiors between specified ordered edges. For each ladder of length $\ell$, suppose that the labels on its end columns are $(P,P+p)$ and $(Q,Q+p)$, where $p\notin P\dif Q$, $1\leq h=|P\dif Q|\leq\ell-2$ and $h\equiv\ell\pmod2$. Then the embedding extends to all the ladders simultaneously.
+\end{lemma}
+\begin{proof}
+Use the path given by \textbf{Lemma~\ref{lem:path}} from $P$ to $Q$ on the first row, taking distinct sets of new coordinates for different ladders. On the second row change $p$ in each corresponding label. Since $p$ is constant on the first row, the two rows have disjoint sets of labels. Every internal label contains a new coordinate specific to its ladder. Thus the labels are distinct even if several ladders share an end column. All required adjacencies hold by construction.
+\end{proof}
+
+\section{Combining Cube-Critical Graphs}\label{sec:composition}
+
+\subsection{Prescribing directions on a cycle}
+
+We give a single construction for \textbf{Theorem~\ref{main}} and \textbf{Corollary~\ref{cor:many}}. For a cycle of length $4k-2$, order its edges cyclically, orienting them in the same cyclic direction. Only the order of the two ends of each edge is relevant. All graphs in the construction are undirected.
+
+\begin{lemma}\label{cycle}
+Let $k\geq2$ and prescribe the directions of the first $2k$ edges of a cycle of length $4k-2$ in the order
+\[
+ a_1,\ldots,a_k,b_1,\ldots,b_k.
+\]
+Suppose that $\{a_i,b_i\}\cap\{a_j,b_j\}=\emptyset$ for $i\neq j$. If $a_i\neq b_i$ for all $i$, there is no embedding with these directions. If $a_i=b_i$ for exactly one $i$, there is such an embedding using only the prescribed coordinates, and the two edges of direction $a_i$ start with opposite bits in that coordinate.
+\end{lemma}
+\begin{proof}
+If the $2k$ directions are distinct, each must occur at least once more on the cycle. Only $2k-2$ edges remain, a contradiction.
+
+Suppose that $a_i=b_i=p$ and all other directions occur once in the prescribed sequence. Omit the two occurrences of $p$ and denote the resulting sequence by $q_1,\ldots,q_d$, where $d=2k-2$. Starting at $\vx$, change the coordinates in the prescribed order on the first $2k$ edges. On the remaining edges change $q_1,\ldots,q_d$ in this order. Each coordinate occurs twice, so the walk closes.
+
+To check injectivity, restrict the labels to $\{q_1,\ldots,q_d\}$. On the first $2k$ edges these restrictions are the initial segments $\{q_1,\ldots,q_j\}$, including the empty set. A restriction is repeated only across a change in $p$. The two changes in $p$ are separated by $k-1\geq1$ other changes. Thus each repeated restriction occurs exactly twice, with different $p$-bits. On the last $d$ edges the internal vertices have as restrictions the distinct nonempty proper final segments of $q_1,\ldots,q_d$. None of these is an initial segment, since they omit $q_1$. Hence only the starting and closing labels coincide. The two changes in $p$ start with opposite bits, as asserted.
+\end{proof}
+
+For $k=2$, put $(a_1,a_2,b_1,b_2)=(a,c,b,d)$. The two embeddings in the proof of \textbf{Lemma~\ref{cycle}} are given below, where $ac$ denotes $\{a,c\}$, and similarly for the other labels.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Equality & Directions around $C$ & Successive labels before closing\\
+\midrule
+$a=b$ & $a,c,a,d,c,d$ & $\vx,\ a,\ ac,\ c,\ cd,\ d$\\
+$c=d$ & $a,c,b,c,a,b$ & $\vx,\ a,\ ac,\ abc,\ ab,\ b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The auxiliary graph}
+
+Let $G_1,\ldots,G_k$ be bipartite cube-critical graphs with $e_i\in E(G_i)$, and let $L$ be an even integer with $L\geq2k+8$. In particular, $L\geq12$ suffices for $k=2$. For each $i$, let $D_i$ be the graph obtained from $G_i$ by the shortest replacement in \textbf{Lemma~\ref{detour}}, and denote the two ordered edges in that lemma by $A_i,B_i$.
+
+Take disjoint copies of $D_1,\ldots,D_k$ and a cycle $C$ of length $4k-2$. Write $s_1,\ldots,s_{4k-2}$ for the ordered edges of $C$ in cyclic order. For $1\leq i\leq k$, join $A_i$ to $s_i$ by a ladder of length $L$ and $B_i$ to $s_{k+i}$ by a ladder of length $L$ if $k$ is even and $L+1$ if $k$ is odd. We say that $s_i$ and $s_{k+i}$ correspond to $G_i$.
+
+Consider two of the first $2k$ edges of $C$ which correspond to different graphs. If the two edges are incident, their directions are necessarily distinct. Otherwise, for this pair take a new path $W$ of length two, with both edges ordered away from its middle vertex. Join the two edges of $C$ to the two edges of $W$, respectively, by two ladders. The first ladder has length $L$. The second has length $L$ if the initial vertices of the two edges of $C$ are in the same bipartition class of $C$, and length $L+1$ otherwise. Use a separate path for every such nonincident pair. All ladders have pairwise disjoint interiors. Denote the resulting graph by $J$.
+
+When $k=2$, only $s_1,s_4$ require a path $W$. Thus $J$ has the six ladders indicated in Figure~\ref{fig:six}.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=1.06cm,y=1.06cm]
+\foreach \i/\a in {0/150,1/90,2/30,3/-30,4/-90,5/-150}{
+\node[point] (p\i) at (\a:1.15) {};}
+\draw[focus] (p0)--node[nb,above left]{$a$}(p1);
+\draw[aux] (p1)--node[nb,above right]{$c$}(p2);
+\draw[focus] (p2)--node[nb,right]{$b$}(p3);
+\draw[aux] (p3)--node[nb,below right]{$d$}(p4);
+\draw[edge] (p4)--node[nb,below left]{$i$}(p5)--node[nb,left]{$j$}(p0);
+\node[lab] at (0,0) {$C$};
+\foreach \i/\x/\y in {1/2.05/.92,0/3.05/0,2/2.05/-.92}{
+\node[point] (w\i) at (\x,\y) {};}
+\draw[focus] (w0)--node[nb,above right]{$a$}(w1);
+\draw[aux] (w0)--node[nb,below right]{$d$}(w2);
+\node[lab] at (2.24,0) {$W$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}
+\centering\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+First edge & Last edge & Length\\
+\midrule
+$A_1,\ B_1$ & $s_1,\ s_3$ & $L,\ L$\\
+$A_2,\ B_2$ & $s_2,\ s_4$ & $L,\ L$\\
+$s_1,\ s_4$ & $w_1,\ w_2$ & $L,\ L+1$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{The six ladders for $k=2$. Each row pairs the first and last edges in the order indicated. The letters on the drawing denote directions.}
+\label{fig:six}
+\end{figure}
+
+The graph $J$ is bipartite. Indeed, fix a bipartition of $C$. Choose a bipartition of $D_i$ so that the initial vertices of $A_i$ and $s_i$ have the same color. The initial vertices of $A_i$ and $B_i$ are at even distance along the replacement path, while the initial vertices of $s_i$ and $s_{k+i}$ are $k$ steps apart on $C$. Hence the two rows of each ladder at $D_i$ have the required parity. For each $W$, give its middle vertex the color of the initial vertex of the edge of $C$ joined to the first edge of $W$. Our choice of the second length gives the required parity there as well.
+
+\begin{lemma}\label{essential}
+The graph $J$ is noncubical, and $J-f$ is cubical for every $f\in\bigcup_{i=1}^k E(G_i-e_i)$.
+\end{lemma}
+\begin{proof}
+Suppose that $J$ has an embedding. Write $a_i,b_i$ for the directions of $A_i,B_i$, respectively. By \textbf{Lemma~\ref{detour}}(i), $a_i\neq b_i$. The ladders give $s_i,s_{k+i}$ the directions $a_i,b_i$. Two of these edges corresponding to different graphs have distinct directions, either because they are incident or because their directions occur on the two incident edges of a path $W$. This contradicts \textbf{Lemma~\ref{cycle}}.
+
+Now let $f\in E(G_j-e_j)$. Take an embedding of $D_j-f$ as in \textbf{Lemma~\ref{detour}}(ii) and an embedding of $D_i$ for each $i\neq j$. Use pairwise disjoint coordinate sets and translate the initial vertex of each $A_i$ to $\vx$. Thus $a_j=b_j$, while all other directions in the list are distinct from one another and from $a_j$. Embed $C$ as in \textbf{Lemma~\ref{cycle}}. For each $W$, give its middle vertex the label $\vx$ and its two neighbors the singleton labels given by the directions of the two corresponding edges of $C$. These directions are distinct since the edges correspond to different graphs.
+
+Keep the labels on $C$ fixed. For each $i\neq j$, translate the labels on $D_i$ by changing the $a_i$-bit and the $b_i$-bit if necessary, so that the initial vertices of $A_i,s_i$ agree in coordinate $a_i$ and those of $B_i,s_{k+i}$ agree in coordinate $b_i$. These two adjustments are independent. On $D_j-f$, the initial bits of $A_j,B_j$ in their common direction are opposite by \textbf{Lemma~\ref{detour}}(ii). The corresponding two initial bits on $C$ are also opposite by \textbf{Lemma~\ref{cycle}}. Hence a single translation suffices for both edges. For each $W$, the two directions are distinct, so we may again adjust the two bits independently.
+
+To separate the embeddings, add one or two new coordinates to all labels of each of $D_j-f$, the other $D_i$, $C$ and the paths $W$, using different coordinates for different graphs. Choose one or two according as we need to change or preserve the parity of the label sizes to agree with the prescribed bipartition. This is possible since each of these graphs is connected. In particular, $D_j-f$ is connected since $G_j-f$ is connected and $e_j$ has only been replaced by a path. These new coordinates do not change any of the bits just adjusted.
+
+Before the translations, the initial vertices of $A_i$ and $B_i$ had label sizes zero and two, respectively, since they are two steps apart on the replacement path. The translations and the additional coordinates bring these sizes to at most six. On $C$ the labels use at most $2k-1$ directions before the additional coordinates, so their final sizes are at most $2k+1$. The middle vertex of each $W$ has final label size at most four. Consequently the two initial labels $P,Q$ of the end columns of any ladder satisfy
+\[
+ 1\leq |P\dif Q|\leq 6+(2k+1)=2k+7<L.
+\]
+The lower bound follows from the distinct added coordinates. The Hamming distance has the parity of the ladder length $\ell$, so it is at most $\ell-2$. Also the two labels agree in the common column direction. By \textbf{Lemma~\ref{lem:ladder}}, the embeddings extend to all the ladders simultaneously. Thus $J-f$ is cubical.
+\end{proof}
+
+\subsection{The critical subgraph}
+
+Choose a minimal noncubical subgraph $H$ of $J$, which exists by \textbf{Lemma~\ref{essential}}. If $H$ missed an edge $f$ of any $G_i-e_i$, it would be contained in the cubical graph $J-f$, a contradiction. Since $\delta(G_i)\geq2$, each vertex of $G_i-e_i$ is incident with a retained edge. Thus all the original vertices are present in $H$. No additional edge of $J$ joins two original vertices, either within one graph or between different graphs. Hence the union of the $G_i-e_i$ is induced in $H$.
+
+Every path in $J$ from one copy to another must traverse a whole ladder to leave the first $D_i$ and another whole ladder to enter the last $D_j$, since an internal vertex of a ladder has no neighbors outside it. Each traversal uses at least $L$ edges. Consequently the distance in $H$ between any two of the copies is at least $2L$. The graph $H$ is bipartite as a subgraph of $J$.
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+Suppose first that both graphs are bipartite. Apply the preceding construction with $k=2$. By \textbf{Lemma~\ref{detour}}, at most $N$ new vertices are used on the two replacement paths together. The six-cycle and the path $W$ contribute nine vertices. A ladder of length $\ell$ adds $2(\ell-1)$ vertices, so the five ladders of length $L$ and the one of length $L+1$ give
+\[
+ \V{H}\leq\V{J}\leq N+N+9+10(L-1)+2L=2N+12L-1.
+\]
+
+For each nonbipartite $G_i=C_{2h+1}$, replace the pair $(G_i,e_i)$ by $(B_h,f_h)$ in \textbf{Lemma~\ref{paths}}. See Figure~\ref{fig:path}. The desired path $G_i-e_i$ is induced in $B_h-f_h$. Restricting the retained copies to the vertices of these paths preserves inducedness and cannot decrease the distance. Moreover, $2\V{B_h}=6h+4=3\V{G_i}+1$. For each unchanged graph we also have $2\V{G_i}\leq3\V{G_i}+1$. Thus the first bound applied to the two resulting bipartite graphs gives $\V{H}\leq3N+2+12L-1=3N+12L+1$.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Corollary~\ref{cor:many}}]
+Replace each nonbipartite graph as in the proof of \textbf{Theorem~\ref{main}}. Choose an even integer $L\geq2k+8$ with $2L\geq r$. Applying the construction to these $k$ bipartite graphs and retaining the prescribed paths for the odd cycles proves the result.
+\end{proof}
+
+The construction can be carried out by a finite search. Indeed, a connected graph on $m$ vertices is cubical if and only if it embeds in $Q_{m-1}$. To see this, translate one label to $\vx$. Every coordinate present in another label must change on the path to that vertex in any fixed spanning tree, so at most $m-1$ coordinates are needed. We may test different components separately. This determines each least replacement length. Starting with $J$, we may then test the edges one at a time and delete an edge whenever the remaining graph is noncubical. If an edge cannot be deleted at some stage, it cannot be deleted at a later stage, since cubicality is inherited by subgraphs. After removing the isolated vertices, this gives a cube-critical graph.
+
+For $k=2$ and $L=20$, the bound for bipartite graphs is $2N+239$. In this case, \textbf{Lemma~\ref{essential}} was also checked for all $25$ ordered pairs drawn from a family of five graphs, each with a specified edge. Deleting each retained edge in turn gave $930$ embeddings with a total of $383\,920$ edges.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies
+and perform some calculations. It was also used to improve the organization and clarity of the manuscript and
+to address potential inconsistencies or gaps.
+
+\begin{thebibliography}{2}
+\bibitem{GG} M.~R.~Garey and R.~L.~Graham, \Doi{10.1016/0095-8956(75)90067-2}{On cubical graphs}, \emph{J. Combin. Theory Ser. B} \textbf{18} (1975), 84--95.
+\bibitem{LS} M.~Livingston and Q.~F.~Stout,
+\Doi{10.1016/0895-7177(88)90486-4}{Embeddings in hypercubes},
+\emph{Math. Comput. Modelling} \textbf{11} (1988), 222--227.
+\href{https://web.eecs.umich.edu/~qstout/pap/hypembed.pdf}{Author version}.
+\end{thebibliography}
+
+\end{document}
